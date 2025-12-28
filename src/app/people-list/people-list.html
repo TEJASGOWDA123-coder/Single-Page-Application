@@ -1,0 +1,47 @@
+<div class="people-list-container">
+  <div class="header">
+    <h1>People Management</h1>
+    @if (people.length > 0) {
+      <div class="people-count-badge">
+        <span class="count-number">{{ people.length }}</span>
+        <span class="count-text">{{ people.length === 1 ? 'Person' : 'People' }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="table-container">
+    <table class="people-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Age</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (people.length === 0) {
+          <tr>
+            <td colspan="6" class="empty-message">No people found. Add some people to get started!</td>
+          </tr>
+        } @else {
+          @for (person of people; track person.id) {
+            <tr>
+              <td data-label="ID">{{ person.id }}</td>
+              <td data-label="Name">{{ person.name }}</td>
+              <td data-label="Email">{{ person.email }}</td>
+              <td data-label="Phone">{{ person.phone }}</td>
+              <td data-label="Age">{{ person.age }}</td>
+              <td data-label="Actions" class="actions">
+                <button class="btn btn-edit" (click)="editPerson(person.id)">Edit</button>
+                <button class="btn btn-delete" (click)="deletePerson(person.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
